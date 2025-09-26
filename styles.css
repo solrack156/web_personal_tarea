@@ -1,0 +1,322 @@
+:root {
+    --primary-color: #4776E6;
+    --secondary-color: #8E54E9;
+    --text-color: #2c3e50;
+    --light-text: #fff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(-45deg, var(--primary-color), var(--secondary-color));
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    animation: gradient 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.contenedor-wrapper {
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    margin: 20px auto;
+    perspective: 1000px;
+}
+
+.contenedor {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+    overflow-x: auto;
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--glass-bg);
+}
+
+.contenedor:hover {
+    transform: translateY(-5px) rotateX(5deg);
+}
+
+.boton-redireccion {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: var(--light-text);
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    min-width: 200px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.boton-redireccion:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+}
+
+.enlaces {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    margin: 30px 0;
+}
+
+h1 {
+    color: var(--light-text);
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border-radius: 3px;
+}
+
+.horario {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.horario th, .horario td {
+    padding: 12px 15px;
+    text-align: left;
+    color: var(--light-text);
+    font-size: 0.9em;
+    border-bottom: 1px solid var(--glass-border);
+    white-space: nowrap;
+}
+
+.horario th {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.horario tr:last-child td {
+    border-bottom: none;
+}
+
+.horario tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.horario tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+.descanso {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    font-weight: bold;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.nombre-estudiante {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    border-bottom: 2px solid var(--glass-border);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px var(--primary-color); }
+    50% { box-shadow: 0 0 20px var(--secondary-color); }
+}
+
+.nombre-estudiante h2 {
+    margin: 0;
+    font-size: 1.8em;
+    color: var(--light-text);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    font-weight: 600;
+}
+
+.estado-info, .estudios-info {
+    text-align: left;
+    padding: 25px;
+    background: var(--glass-bg);
+    border-radius: 15px;
+    margin: 20px 0;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    overflow-x: auto;
+}
+
+/* Estilizar la barra de desplazamiento */
+.contenedor::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.contenedor::-webkit-scrollbar-track {
+    background: var(--glass-bg);
+    border-radius: 4px;
+}
+
+.contenedor::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.contenedor::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Asegurar que las tablas sean responsivas */
+.horario {
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--glass-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.horario-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    padding: 5px;
+    background: var(--glass-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 0;
+    }
+    
+    .contenedor {
+        padding: 20px;
+    }
+    
+    .horario {
+        font-size: 14px;
+    }
+    
+    .boton-redireccion {
+        min-width: 180px;
+        font-size: 16px;
+        padding: 12px 24px;
+    }
+}
+
+.estado-info ul, .resumen-horas {
+    list-style-type: none;
+    padding: 0;
+}
+
+.resumen-horas li {
+    margin: 15px 0;
+    padding: 12px;
+    background: var(--glass-bg);
+    border-radius: 10px;
+    color: var(--light-text);
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s ease;
+}
+
+.resumen-horas li:hover {
+    transform: scale(1.02);
+}
+
+.estado-info li {
+    margin: 12px 0;
+    padding: 8px 0;
+    color: var(--light-text);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+p {
+    color: var(--light-text);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.imagen-decorativa {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    transition: all 0.3s ease;
+    border: 2px solid var(--glass-border);
+    max-height: 300px;
+    object-fit: cover;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+.imagen-decorativa:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+    border-color: var(--primary-color);
+}
+
+.imagen-pequena {
+    max-width: 200px;
+    margin: 10px auto;
+    display: block;
+}
